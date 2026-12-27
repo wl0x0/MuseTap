@@ -33,7 +33,7 @@
 
 刷 Muse 的朋友赶快收藏 🔥✨ 往后你的 Muse 就不只是会说，还能直接动手操作手机了 🚀
 
-**关键词 / Keywords:** Muse · AI agent · AI智能体 · 手机控制 · phone control · Android automation · 手机自动化 · accessibility · remote control · AI tools
+**关键词 / Keywords:** Muse phone control · Muse control phone · Muse 控制手机 · Muse 接管手机 · AI agent phone control · Android phone automation · 手机控制 · 手机自动化 · accessibility · remote control · AI tools · Muse skill · phone-control-api
 
 ---
 
