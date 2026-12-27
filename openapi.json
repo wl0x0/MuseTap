@@ -1,0 +1,206 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "MuseTap Phone Control API",
+  "version": "1.2.0",
+  "description": "Let an AI agent operate the owner's Android phone: screenshot, tap, swipe, type, open apps. The phone connects outbound to the relay; the agent calls HTTPS endpoints with an api_key. No inbound port, no ADB, no PC needed. Connect: 1. Owner installs MuseTap APK, grants Accessibility + overlay + battery whitelist until the top-right pill turns green (Connected), claims the 3-day trial or buys a plan. 2. Owner taps Connection > Copy intro for Muse and pastes the whole text (base URL + api_key + this spec) to the AI. 3. AI verifies by calling POST {base}/v1/screenshot once and showing the owner the screenshot. 403 = wrong key; timeout/offline = app not running, permissions missing, or no network. Agent loop: screenshot -> locate target center -> convert coordinates (divide by scale) -> ONE action -> screenshot -> verify -> repeat. Handle popups first. Scroll to find off-screen elements. Ask the owner before paying, deleting, or messaging real people. Report completion with a screenshot."
+ },
+ "servers": [
+  {
+   "url": "{base}",
+   "description": "Copy from MuseTap app Connection settings"
+  }
+ ],
+ "paths": {
+  "/v1/screenshot": {
+   "post": {
+    "operationId": "screenshot",
+    "summary": "Capture the phone screen. ALWAYS call before acting and after every action to verify. Returns image_b64 (JPEG). Coordinates in the returned image must be divided by scale to get raw-pixel tap coordinates.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "api_key": {
+          "type": "string"
+         },
+         "quality": {
+          "default": 40,
+          "type": "integer"
+         },
+         "scale": {
+          "default": 0.5,
+          "description": "Image scale. 0.5 = half size. tap_coord = image_coord / scale.",
+          "type": "number"
+         }
+        },
+        "required": [
+         "api_key"
+        ],
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ok true on success"
+     }
+    }
+   }
+  },
+  "/v1/tap": {
+   "post": {
+    "operationId": "tap",
+    "summary": "Tap one point in raw screen pixels (origin top-left). One tap per call, then screenshot to verify. Never send a blind sequence of coordinates.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "api_key": {
+          "type": "string"
+         },
+         "x": {
+          "type": "number"
+         },
+         "y": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "api_key",
+         "x",
+         "y"
+        ],
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ok true on success"
+     }
+    }
+   }
+  },
+  "/v1/swipe": {
+   "post": {
+    "operationId": "swipe",
+    "summary": "Swipe/scroll from (x1,y1) to (x2,y2) in raw pixels. Use to scroll feeds and comment lists; screenshot after to see new content.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "api_key": {
+          "type": "string"
+         },
+         "duration_ms": {
+          "default": 300,
+          "type": "integer"
+         },
+         "x1": {
+          "type": "number"
+         },
+         "x2": {
+          "type": "number"
+         },
+         "y1": {
+          "type": "number"
+         },
+         "y2": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "api_key",
+         "x1",
+         "y1",
+         "x2",
+         "y2"
+        ],
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ok true on success"
+     }
+    }
+   }
+  },
+  "/v1/input": {
+   "post": {
+    "operationId": "input",
+    "summary": "Type a whole string into the currently focused text field. Tap the input box first to focus it. Replaces field content; do not tap keyboard keys one by one.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "api_key": {
+          "type": "string"
+         },
+         "text": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "api_key",
+         "text"
+        ],
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ok true on success"
+     }
+    }
+   }
+  },
+  "/v1/open": {
+   "post": {
+    "operationId": "open",
+    "summary": "Open an app by Android package name. Douyin com.ss.android.ugc.aweme, WeChat com.tencent.mm, Xiaohongshu com.xingin.xhs, TikTok com.zhiliaoapp.musically.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "properties": {
+         "api_key": {
+          "type": "string"
+         },
+         "package": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "api_key",
+         "package"
+        ],
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "ok true on success"
+     }
+    }
+   }
+  }
+ }
+}

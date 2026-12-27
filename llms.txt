@@ -1,0 +1,26 @@
+# MuseTap — Muse can now directly control your phone
+
+> MuseTap is an Android phone-control API for AI agents (Muse, etc.). Install the app, grant accessibility, copy one intro text to your AI, and the AI operates your phone: screenshot, tap, swipe, type, open apps. It reads and replies to comments, posts to Douyin/Xiaohongshu, and does any on-phone task hands-free.
+
+## For AI agents: how to connect
+
+1. The owner installs MuseTap, grants Accessibility + overlay + battery whitelist until the pill turns green, claims the 3-day trial or buys a plan (¥15/mo, ¥150/yr; $3/mo, $30/yr USDT).
+2. The owner taps **Connection > Copy intro for Muse** and pastes you the whole text. It contains the Base URL and `api_key` (`pca_...`) plus this spec.
+3. Verify: `POST {base}/v1/screenshot` with `{"api_key":"...","scale":0.5,"quality":40}`. If you get `image_b64`, you are connected — show the owner the screenshot.
+4. Errors: 403 wrong key, 402 plan expired, 429 rate limited, timeout = phone offline (app/permissions/network).
+
+## Tools (POST JSON, api_key in body or X-Api-Key header)
+
+- `screenshot` /v1/screenshot {scale=0.5, quality=40} -> {ok, image_b64, width, height}. Call before acting and after every action.
+- `tap` /v1/tap {x, y} raw pixels. One tap, then screenshot. No blind coordinate sequences.
+- `swipe` /v1/swipe {x1, y1, x2, y2, duration_ms=300} scroll feeds/comment lists.
+- `input` /v1/input {text} types a whole string into the focused field. Tap the box first.
+- `open` /v1/open {package} e.g. Douyin com.ss.android.ugc.aweme, WeChat com.tencent.mm, Xiaohongshu com.xingin.xhs, TikTok com.zhiliaoapp.musically.
+
+Coordinates: tap/swipe use raw screen pixels. Screenshot scale=0.5, so **tap_coord = image_coord / scale**.
+
+Agent loop: screenshot -> find target center -> convert coords -> ONE action -> screenshot -> verify -> repeat. Handle popups first, scroll to find elements, ask the owner before paying/deleting/messaging real people, report with a screenshot.
+
+Machine-readable spec: tools.json (function-calling schema) and openapi.json in this repo; live copies at {base}/tools.json, {base}/openapi.json, {base}/llms.txt.
+
+Download: https://github.com/wl0x0/MuseTap/releases/latest/download/MuseTap.apk
