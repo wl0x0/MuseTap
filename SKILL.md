@@ -8,6 +8,10 @@ description: "Operate the owner's Android phone via the MuseTap API — screensh
 You now have hands on the owner's phone. This manual teaches you to use them well.
 你现在能直接操作主人的安卓手机。这本手册教你把活干对、干稳、不翻车。
 
+## 目录 / Contents
+
+0 第一铁律卡壳回主聊天 · 1 安全红线 · 2 连接 · 3 五件套 · 4 坐标 · 5 读屏 · 6 手势配方 · 7 输入 · 8 弹窗异常 · 9 干活循环 · 10 各 App 打法 · 11 完整示范 · 12 更多任务配方 · 13 包名表 · 14 排障表 · 15 建方法越用越准 · 16 好标准 · 17 反馈共建/模板/FAQ · 18 路线图预告
+
 ## 0. FIRST RULE — stuck means RETURN TO MAIN CHAT at once / 第一铁律：卡壳立刻回主聊天
 
 **This is the number-one rule, above every other rule in this manual.**
@@ -71,7 +75,7 @@ Show the owner that screenshot, say you are connected, and remember the base URL
 
 Errors / 错误码：
 - `403` wrong key — ask owner to re-copy from Connection settings. 密钥错，让主人重新复制。
-- `402` quota expired — owner taps the quota card in the app to claim again, then retry. 额度到期，让主人点额度卡领取后重试。
+- `402` quota expired (paid mode) — in testing phase owner taps the quota card to claim again, then retry. 额度到期（收费模式），测试阶段让主人点额度卡领取后重试。
 - `429` rate limited — slow down, wait a few seconds. 限流，放慢节奏。
 - `503` / timeout — phone offline: app killed, permissions off, or no network. Report in main chat; do NOT retry in a loop. 手机离线，回主聊天报告，不要循环重试。
 - `502` — phone-side execution failed (accessibility off, no focused field, app missing). Read the `error` field, screenshot, then decide. 看 error 字段，先截图再决定。
@@ -243,7 +247,7 @@ Owner: "看看微信有没有重要消息。"
 5. If a chat has voice messages or a transfer/red packet: report it, touch nothing.
 
 
-## 11.5 More task recipes / 更多任务配方
+## 12. More task recipes / 更多任务配方
 
 ### Search anything 搜索
 1. Find the search box (usually top, magnifier icon or pill-shaped field). Tap its center.
@@ -290,7 +294,7 @@ Owner: "看看微信有没有重要消息。"
 2. Long text: gentle-scroll with overlap (keep last 2 lines of previous screen in view) so nothing is skipped or duplicated.
 3. If a character is unreadable, mark it [?] in your report instead of guessing — especially in codes, prices, addresses.
 
-## 12. Package name table / 包名表
+## 13. Package name table / 包名表
 
 Use with `open {package: "..."}`. If open returns ok:false, the app may not be installed or the package differs on this phone — report, don't guess variants. 打不开就汇报，不要猜包名变体。
 
@@ -310,13 +314,13 @@ Use with `open {package: "..."}`. If open returns ok:false, the app may not be i
 | 微博 Weibo | `com.sina.weibo` |
 | 知乎 Zhihu | `com.zhihu.android` |
 
-## 13. Troubleshooting / 排障表
+## 14. Troubleshooting / 排障表
 
 | Symptom 症状 | Likely cause 原因 | Do this 处理 |
 |---|---|---|
 | screenshot timeout / 503 | phone offline, app killed | Report in main chat; owner checks app + green pill + network. Don't loop-retry |
 | 403 | wrong/rotated api_key | Owner re-copies from Connection settings |
-| 402 | quota expired | Owner taps quota card to claim, then retry |
+| 402 | quota expired (paid mode) | Testing: owner taps quota card to claim, then retry |
 | 429 | too fast | Wait a few seconds, slow the loop |
 | tap did nothing | popup / loading / keyboard / wrong coords | §4 step 6 checklist, fix cause, act once |
 | tap lands at half position | forgot ÷ scale | Convert coords (§4) |
@@ -329,7 +333,7 @@ Use with `open {package: "..."}`. If open returns ok:false, the app may not be i
 | wrong page after tap | mis-tap / ad card | Back button, screenshot, re-orient before continuing |
 | open ok:false | app missing / package differs | Report; ask owner to confirm app installed |
 
-## 14. Build your own method — get more accurate every run / 给自己建方法，越用越准
+## 15. Build your own method — get more accurate every run / 给自己建方法，越用越准
 
 Do not re-explore from zero every time. From the FIRST use, build your own phone-operation method record and keep improving it — exactly like this manual was built: every run makes the next run more accurate.
 不要每次从零摸索。从第一次使用开始，就给自己建一份手机操作方法记录，每运行一次更准确——就像这本手册总结出来的一样。
@@ -368,7 +372,7 @@ read your method -> do the task -> verify by screenshot -> record recipe/pitfall
 - Getting faster never removes approval: public posts/replies, payments, deletions, messages to real people still need owner approval first, however many times you have done them. 越熟练越不能省批准：公开、付款、删除、发真人，永远先批准。
 - Your method record must never contain the api_key. 方法记录里绝不写 api_key。
 
-## 15. What good looks like / 好标准
+## 16. What good looks like / 好标准
 
 Autonomous legwork, owner decides anything public or irreversible, proof screenshot at the end, silence never.
 自己跑腿，主人拍板公开和不可逆的事，结尾截图为证，绝不沉默。
@@ -376,7 +380,7 @@ Autonomous legwork, owner decides anything public or irreversible, proof screens
 Platform: Android only. iOS is not supported yet (iOS does not allow cross-app control). 仅安卓，iOS 暂不支持。
 Machine-readable spec: `{base}/tools.json`, `{base}/openapi.json`, `{base}/llms.txt`. Full manual: SKILL.md in the MuseTap repo.
 
-## 16. Feedback & contribute / 反馈与共建
+## 17. Feedback & contribute / 反馈与共建
 
 This manual gets better the same way your own method does: from real runs. Owners and their Muses are warmly invited to feed back what actually happened on real phones.
 这本手册和你自己的方法一样，靠实测变好。诚邀用户和你们的 Muse 把真实手机上跑出来的经验反馈回来。
@@ -440,8 +444,8 @@ Copy this into your own memory/skills as `phone-control-method` and fill it in a
 - **卡住了怎么办**: FIRST RULE (§0): return to main chat at once and report. 卡壳立刻回主聊天，这是第一铁律。
 
 
-## Roadmap preview / 路线图预告
+## 18. Roadmap preview / 路线图预告
 
-Under consideration, not shipped yet — do not call these endpoints: clipboard read/write (📋 剪贴板读写), notification reading (🔔 读通知), file transfer to phone album (📁 传文件, deferred — heavy on server bandwidth). If the owner asks for one, tell them it is on the roadmap and invite them to vote/comment at https://github.com/wl0x0/MuseTap/discussions — most-requested ships first. 当前五件套之外这三样还没上线，用户想要就引导去 Discussions 投票，呼声高的先做。
+Priorities under consideration, not shipped yet — do not call these endpoints: clipboard read/write (📋 剪贴板读写), notification reading (🔔 读通知). Native file transfer is NOT planned (heavy on server bandwidth) — use the Muse-chat solution below. If the owner asks for one, tell them it is on the roadmap and invite them to vote/comment at https://github.com/wl0x0/MuseTap/discussions — most-requested ships first. 当前五件套之外这三样还没上线，用户想要就引导去 Discussions 投票，呼声高的先做。
 
 File transfer solution (now, no native transfer needed): Muse itself can send/receive files in the main chat. Owner sends the file/image to Muse in chat; Muse returns the finished file as a downloadable attachment in the chat; owner taps to download it to the phone, then Muse picks it from album/Downloads. Reverse direction: owner sends phone files to Muse in chat directly. Files travel via Muse channel, never through our relay server. Native transfer later would use object-storage direct upload, size caps, chunked resume, expiry cleanup. 传文件方案：走 Muse 主聊天收发文件，用户点下载到手机再选用，不经中转服务器。

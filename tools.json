@@ -1,1 +1,173 @@
-{"agent_loop":"screenshot -> locate target center -> convert coordinates (divide by scale) -> ONE action -> screenshot -> verify -> repeat. Handle popups first. Scroll to find off-screen elements. Ask the owner before paying, deleting, or messaging real people. Report completion with a screenshot.","auth":{"format":"pca_...","note":"The api_key is the phone remote. Only give it to a trusted AI.","type":"api_key","where":"JSON body field api_key, or header X-Api-Key"},"base_url":"Copy from the MuseTap app: Connection settings","connect_in_3_steps":["1. Owner installs MuseTap APK, grants Accessibility + overlay + battery whitelist until the top-right pill turns green (Connected), claims the 3-day trial or buys a plan.","2. Owner taps Connection > Copy intro for Muse and pastes the whole text (base URL + api_key + this spec) to the AI.","3. AI verifies by calling POST {base}/v1/screenshot once and showing the owner the screenshot. 403 = wrong key; timeout/offline = app not running, permissions missing, or no network."],"description":"Let an AI agent operate the owner's Android phone: screenshot, tap, swipe, type, open apps. The phone connects outbound to the relay; the agent calls HTTPS endpoints with an api_key. No inbound port, no ADB, no PC needed.","errors":{"402":"plan expired, API stopped; renew restores instantly","403":"api_key wrong or expired plan; owner re-copies key or renews in app","429":"rate limited; slow down","timeout":"phone offline; owner checks app running, permissions green, network"},"example_task_read_and_reply_comments":["open {package: com.ss.android.ugc.aweme}","screenshot; tap the comments icon center (coords / 0.5)","screenshot; swipe up to read more comments","tap reply box; input {text: reply}; screenshot to verify text; tap send only after owner approval if it posts publicly"],"name":"MuseTap Phone Control API","tools":[{"description":"Capture the phone screen. ALWAYS call before acting and after every action to verify. Returns image_b64 (JPEG). Coordinates in the returned image must be divided by scale to get raw-pixel tap coordinates.","method":"POST","name":"screenshot","parameters":{"properties":{"api_key":{"type":"string"},"quality":{"default":40,"type":"integer"},"scale":{"default":0.5,"description":"Image scale. 0.5 = half size. tap_coord = image_coord / scale.","type":"number"}},"required":["api_key"],"type":"object"},"path":"/v1/screenshot","returns":{"height":1200,"image_b64":"<jpeg base64>","ok":true,"width":540}},{"description":"Tap one point in raw screen pixels (origin top-left). One tap per call, then screenshot to verify. Never send a blind sequence of coordinates.","method":"POST","name":"tap","parameters":{"properties":{"api_key":{"type":"string"},"x":{"type":"number"},"y":{"type":"number"}},"required":["api_key","x","y"],"type":"object"},"path":"/v1/tap"},{"description":"Swipe/scroll from (x1,y1) to (x2,y2) in raw pixels. Use to scroll feeds and comment lists; screenshot after to see new content.","method":"POST","name":"swipe","parameters":{"properties":{"api_key":{"type":"string"},"duration_ms":{"default":300,"type":"integer"},"x1":{"type":"number"},"x2":{"type":"number"},"y1":{"type":"number"},"y2":{"type":"number"}},"required":["api_key","x1","y1","x2","y2"],"type":"object"},"path":"/v1/swipe"},{"description":"Type a whole string into the currently focused text field. Tap the input box first to focus it. Replaces field content; do not tap keyboard keys one by one.","method":"POST","name":"input","parameters":{"properties":{"api_key":{"type":"string"},"text":{"type":"string"}},"required":["api_key","text"],"type":"object"},"path":"/v1/input"},{"description":"Open an app by Android package name. Douyin com.ss.android.ugc.aweme, WeChat com.tencent.mm, Xiaohongshu com.xingin.xhs, TikTok com.zhiliaoapp.musically.","method":"POST","name":"open","parameters":{"properties":{"api_key":{"type":"string"},"package":{"type":"string"}},"required":["api_key","package"],"type":"object"},"path":"/v1/open"}],"version":"1.2.0"}
+{
+ "agent_loop": "FIRST RULE: stuck = return to main chat at once and report (where stuck, screenshot, tried what, owner decision with options), then wait; never grind silently. Read your own phone-control method record first (screen size, entry ratios, pitfalls) -> screenshot -> locate target center -> convert coordinates (divide by scale) -> ONE action -> screenshot -> verify -> repeat. Handle popups first (close ads; stop+report on permission/login/captcha/risk). Ask owner before paying, deleting, posting publicly, or messaging real people. After task: record recipe (coordinate ratios) / pitfall in your method file, mark verified/unverified; reuse next time, more accurate every run. Report completion with screenshot. Full manual: SKILL.md in repo.",
+ "auth": {
+  "format": "pca_...",
+  "note": "The api_key is the phone remote. Only give it to a trusted AI.",
+  "type": "api_key",
+  "where": "JSON body field api_key, or header X-Api-Key"
+ },
+ "base_url": "Copy from the MuseTap app: Connection settings",
+ "connect_in_3_steps": [
+  "1. Owner installs MuseTap APK, grants Accessibility + overlay + battery whitelist until the top-right pill turns green (Connected), taps the quota card to claim free access (testing phase: free for now).",
+  "2. Owner taps Copy for Muse on the home screen and pastes the whole text (base URL + api_key + this spec) to the AI.",
+  "3. AI verifies by calling POST {base}/v1/screenshot once and showing the owner the screenshot. 403 = wrong key; timeout/offline = app not running, permissions missing, or no network."
+ ],
+ "description": "Let an AI agent operate the owner's Android phone: screenshot, tap, swipe, type, open apps. The phone connects outbound to the relay; the agent calls HTTPS endpoints with an api_key. No inbound port, no ADB, no PC needed.",
+ "errors": {
+  "402": "quota expired (paid mode); testing phase: owner taps quota card to claim, then retry",
+  "403": "api_key wrong; owner re-copies key in app Connection settings",
+  "429": "rate limited; slow down",
+  "timeout": "phone offline; owner checks app running, permissions green, network"
+ },
+ "example_task_read_and_reply_comments": [
+  "open {package: com.ss.android.ugc.aweme}",
+  "screenshot; tap the comments icon center (coords / 0.5)",
+  "screenshot; swipe up to read more comments",
+  "tap reply box; input {text: reply}; screenshot to verify text; tap send only after owner approval if it posts publicly"
+ ],
+ "name": "MuseTap Phone Control API",
+ "tools": [
+  {
+   "description": "Capture the phone screen. ALWAYS call before acting and after every action to verify. Returns image_b64 (JPEG). Coordinates in the returned image must be divided by scale to get raw-pixel tap coordinates.",
+   "method": "POST",
+   "name": "screenshot",
+   "parameters": {
+    "properties": {
+     "api_key": {
+      "type": "string"
+     },
+     "quality": {
+      "default": 40,
+      "type": "integer"
+     },
+     "scale": {
+      "default": 0.5,
+      "description": "Image scale. 0.5 = half size. tap_coord = image_coord / scale.",
+      "type": "number"
+     }
+    },
+    "required": [
+     "api_key"
+    ],
+    "type": "object"
+   },
+   "path": "/v1/screenshot",
+   "returns": {
+    "height": 1200,
+    "image_b64": "<jpeg base64>",
+    "ok": true,
+    "width": 540
+   }
+  },
+  {
+   "description": "Tap one point in raw screen pixels (origin top-left). One tap per call, then screenshot to verify. Never send a blind sequence of coordinates.",
+   "method": "POST",
+   "name": "tap",
+   "parameters": {
+    "properties": {
+     "api_key": {
+      "type": "string"
+     },
+     "x": {
+      "type": "number"
+     },
+     "y": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "api_key",
+     "x",
+     "y"
+    ],
+    "type": "object"
+   },
+   "path": "/v1/tap"
+  },
+  {
+   "description": "Swipe/scroll from (x1,y1) to (x2,y2) in raw pixels. Use to scroll feeds and comment lists; screenshot after to see new content.",
+   "method": "POST",
+   "name": "swipe",
+   "parameters": {
+    "properties": {
+     "api_key": {
+      "type": "string"
+     },
+     "duration_ms": {
+      "default": 300,
+      "type": "integer"
+     },
+     "x1": {
+      "type": "number"
+     },
+     "x2": {
+      "type": "number"
+     },
+     "y1": {
+      "type": "number"
+     },
+     "y2": {
+      "type": "number"
+     }
+    },
+    "required": [
+     "api_key",
+     "x1",
+     "y1",
+     "x2",
+     "y2"
+    ],
+    "type": "object"
+   },
+   "path": "/v1/swipe"
+  },
+  {
+   "description": "Type a whole string into the currently focused text field. Tap the input box first to focus it. Replaces field content; do not tap keyboard keys one by one.",
+   "method": "POST",
+   "name": "input",
+   "parameters": {
+    "properties": {
+     "api_key": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "api_key",
+     "text"
+    ],
+    "type": "object"
+   },
+   "path": "/v1/input"
+  },
+  {
+   "description": "Open an app by Android package name. Douyin com.ss.android.ugc.aweme, WeChat com.tencent.mm, Xiaohongshu com.xingin.xhs, TikTok com.zhiliaoapp.musically.",
+   "method": "POST",
+   "name": "open",
+   "parameters": {
+    "properties": {
+     "api_key": {
+      "type": "string"
+     },
+     "package": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "api_key",
+     "package"
+    ],
+    "type": "object"
+   },
+   "path": "/v1/open"
+  }
+ ],
+ "version": "1.2.0",
+ "platform": "Android only. iOS is not supported yet.",
+ "pricing": "Testing phase: free for now — tap the quota card in-app to claim and use it right away. 测试阶段暂不收费，领取直接用。",
+ "feedback": "Share verified recipes/pitfalls at https://github.com/wl0x0/MuseTap/discussions (never post api_key); good recipes merge into official SKILL.md.",
+ "roadmap": "Not shipped: clipboard read/write and notification reading are priorities, vote in Discussions. Native file transfer NOT planned: Muse sends/receives files in main chat attachments, owner taps to download to phone. 传文件走 Muse 主聊天收发。",
+ "build_your_own_method": "Build your own method from first use （建方法越用越准）: read method record before task, record recipes as ratios/pitfalls after, reuse next time."
+}

@@ -37,6 +37,15 @@
 
 ---
 
+## 3 分钟上手 / Quick start
+
+1. 点上方 **⬇️ 下载 MuseTap.apk** 安装（Android only，iOS 暂不支持）。
+2. 打开 App，点右上角黄色梯形逐项开权限，变绿「已连接」为止。
+3. 点额度卡领取（测试阶段暂不收费），再点首页「复制给 Muse」，整段粘贴发给你的 Muse。
+4. Muse 截图验证接通后，你下指令它动手；卡壳它会立刻回主聊天汇报。
+
+*Quick start: download APK → grant permissions until green → tap quota card to claim (free in testing) → tap "Copy for Muse" and paste to your Muse.*
+
 ## 它能做什么
 
 MuseTap 在你的 Android 手机上装一个轻量 App，再给你的 AI 一个简单的 HTTP 接口。AI 通过五个动作就能操作整台手机：
@@ -141,6 +150,8 @@ Muse，我给你接了一个新能力：MuseTap 手机控制 API。从现在起�
 - 弹窗判断：广告/更新点关闭；权限/登录/验证码/风控立刻停手回主聊天；付款/删除/公开发布/发真人先截图等我批准。
 - 任务：先拆清单一步一验；批量读评论分页汇总；超 1 分钟回主聊天报进度；我中途拿手机你就停手。
 - 给自己建方法，越用越准：从第一次使用就建一份自己的手机操作方法记录（存进你的记忆/技能文件），每次干活前先读它（分辨率、常用 App 入口比例、踩过的坑），干完把成功路径记成配方、失败记坑，坐标记比例不记死像素，验证过的标已验证；同一任务第二次先按配方走。循环：读方法→干活→截图验证→记配方/坑→下次复用。红线不变：公开/付款/删除仍先批准，方法记录里不写 api_key。
+- 路线图：剪贴板读写、读通知优先考虑中（还没上线，别调不存在的接口）；传文件不做原生——走 Muse 主聊天收发文件，你把文件发我、我把成品发回对话框，你点下载到手机再选用。
+- 反馈共建：好配方/踩坑欢迎发 https://github.com/wl0x0/MuseTap/discussions ，别贴 api_key。
 ```
 
 ## AI 接入说明
@@ -257,7 +268,7 @@ curl -X POST $BASE/v1/open \
 
 | HTTP 状态 | 含义 | 处理 |
 |---|---|---|
-| `402` | 额度到期 | 点额度卡领取后重试 |
+| `402` | 额度到期（收费模式下） | 测试阶段点额度卡领取后重试；收费模式按 App 内提示处理 |
 | `503` | 手机离线 | 检查手机开机联网、App 右上角梯形是否为绿色「已连接」、无障碍等权限是否被系统关掉 |
 | `429` | 请求过于频繁（限流） | 放慢节奏，稍等几秒再重试，不要连续猛刷截图 |
 | `403` | api_key 错误 | 回到 App「连接设置」重新复制密钥 |
@@ -278,7 +289,7 @@ curl -X POST $BASE/v1/open \
 
 - 打开 App 后、页面加载时多等一会儿再截图，避免截到白屏就误判。
 - 输入文字前先点输入框聚焦，再 `input`，然后截图确认文字已填入，再点发送/搜索按钮。
-- 遇到 `503` 先提醒用户检查手机连接，不要无限重试；遇到 `402` 提醒用户点额度卡领取。
+- 遇到 `503` 先提醒用户检查手机连接，不要无限重试；遇到 `402`（收费模式下额度到期）提醒用户点额度卡领取/按 App 内提示处理。
 - 涉及支付、删除、发送消息等不可逆操作，先截图给用户确认再点最后一步。
 
 ## 常见问题
@@ -295,28 +306,11 @@ curl -X POST $BASE/v1/open \
 **怎么停止 AI 控制我的手机？**
 关掉 App 的无障碍权限，或直接卸载 App，AI 立即无法再截图和操作。也不要把 api_key 发给不信任的人。
 
-## 价格
+## 费用 / Pricing
 
-中文版（微信支付）：
+目前**测试阶段暂不收费**：点 App 首页额度卡领取后直接使用。以后收费时价格与状态由后台下发、以 App 内显示为准，收费入口默认隐藏。
 
-| 套餐 | 价格 | 说明 |
-|---|---|---|
-| 免费领取 | 免费 | 目前测试阶段，暂不收费，点额度卡领取后直接使用 |
-| 月付 | ¥15 / 月 | 30 天 |
-| 年付 | ¥150 / 年 | 相当于 ¥12.5 / 月 |
-| 加设备 | ¥5 / 月·台 | 2 台内含，第 3 台起每台加 ¥5 |
-
-English version (USDT payment):
-
-| Plan | Price | Notes |
-|---|---|---|
-| Free claim | Free | Testing phase: free for now — tap the quota card to claim and use it right away |
-| Monthly | $3 / month | 30 days, USDT (BSC/BEP20) |
-| Yearly | $30 / year | 365 days, USDT (BSC/BEP20) |
-
-目前测试阶段暂不收费：点额度卡领取后直接使用。价格与免费状态由后台下发，以 App 内显示为准；收费口子默认隐藏。App 按系统语言自动切换中英文，中文版只显示微信价格，英文版只显示美元价格。
-
-**International users:** the app switches to English automatically. Testing phase: free for now — tap the quota card in-app to claim and use it right away. Pricing/free status is served by the backend and shown in the app.
+*Testing phase: free for now — tap the quota card in-app to claim and use it right away. Pricing/free status is served by the backend and shown in the app.*
 
 ## 反馈与共建
 
@@ -343,7 +337,7 @@ English version (USDT payment):
 
 你最想要哪个？还有什么想法？来 [Discussions](https://github.com/wl0x0/MuseTap/discussions) 聊聊，呼声高的先做。
 
-*Roadmap preview: clipboard read/write, notification reading, and file transfer to the phone are under consideration. Tell us which you want most in Discussions — the most-requested ships first.*
+*Roadmap preview: clipboard read/write and notification reading are the priorities under consideration — tell us which you want most in Discussions, most-requested ships first. Native file transfer is NOT planned: Muse itself sends/receives files in the main chat (owner sends file to Muse, Muse returns it as a chat attachment, owner taps to download to the phone), so no relay bandwidth is used.*
 
 *MuseTap —— Muse 可以直接控制手机了。*
 

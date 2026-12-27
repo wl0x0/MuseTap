@@ -7,7 +7,7 @@
 1. The owner installs MuseTap, grants Accessibility + overlay + battery whitelist until the pill turns green, taps the quota card to claim free access (testing phase: free for now; pricing/free status is shown in the app).
 2. The owner taps **Copy for Muse on the home screen** and pastes you the whole text. It contains the Base URL and `api_key` (`pca_...`) plus this spec.
 3. Verify: `POST {base}/v1/screenshot` with `{"api_key":"...","scale":0.5,"quality":40}`. If you get `image_b64`, you are connected — show the owner the screenshot.
-4. Errors: 403 wrong key, 402 plan expired, 429 rate limited, timeout = phone offline (app/permissions/network).
+4. Errors: 403 wrong key, 402 quota expired (paid mode; testing phase: owner taps quota card to claim), 429 rate limited, timeout = phone offline (app/permissions/network).
 
 ## Tools (POST JSON, api_key in body or X-Api-Key header)
 
@@ -33,4 +33,6 @@ Download: https://github.com/wl0x0/MuseTap/releases/latest/download/MuseTap.apk
 Platform: Android only. iOS is not supported yet (iOS does not allow cross-app control).
 Feedback welcome: share verified recipes/pitfalls at https://github.com/wl0x0/MuseTap/discussions (never post api_key or private screenshots); good recipes merge into official SKILL.md, which also has a copy-ready method-record template and FAQ.
 
-Roadmap preview (not shipped): clipboard read/write, notification reading, file transfer to phone. Vote/comment: https://github.com/wl0x0/MuseTap/discussions
+Roadmap preview (not shipped): clipboard read/write and notification reading are priorities — vote/comment: https://github.com/wl0x0/MuseTap/discussions
+File transfer: no native transfer planned. Muse itself sends/receives files in the main chat — owner sends file to Muse, Muse returns finished file as chat attachment, owner taps to download to phone, then Muse picks it from album/Downloads. 传文件走 Muse 主聊天收发，不做原生、不经中转服务器。
+Testing phase: free for now, tap quota card to claim and use right away. 测试阶段暂不收费，领取直接用。
