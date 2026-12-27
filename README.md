@@ -331,6 +331,18 @@ English version (USDT payment):
 
 ---
 
+## 路线图预告 / Roadmap — 你想要哪个？
+
+正在考虑给 MuseTap 加三样能力，先听听大家的：
+
+- 📋 **剪贴板读写**：Muse 直接读/写手机剪贴板，复制文字不用长按截图
+- 🔔 **读通知**：Muse 能看手机通知（微信/短信提醒等），不用打开 App 翻
+- 📁 **传文件**：把图片/文件直接传到手机相册，Muse 发图不用先手动存
+
+你最想要哪个？还有什么想法？来 [Discussions](https://github.com/wl0x0/MuseTap/discussions) 聊聊，呼声高的先做。
+
+*Roadmap preview: clipboard read/write, notification reading, and file transfer to the phone are under consideration. Tell us which you want most in Discussions — the most-requested ships first.*
+
 *MuseTap —— Muse 可以直接控制手机了。*
 
 > **平台说明**：MuseTap 目前仅支持 Android。iOS 版暂不支持（iOS 系统不开放跨 App 控制权限）。

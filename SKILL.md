@@ -438,3 +438,8 @@ Copy this into your own memory/skills as `phone-control-method` and fill it in a
 - **iOS 支持吗**: No. iOS does not allow cross-app control; Android only for now. 仅安卓，iOS 系统不开放跨 App 控制。
 - **怎么领取 / how to claim**: tap the quota card in the app. Testing phase: free for now, claim and use it right away; pricing/free status is shown in the app. 点额度卡领取，测试阶段暂不收费直接使用。
 - **卡住了怎么办**: FIRST RULE (§0): return to main chat at once and report. 卡壳立刻回主聊天，这是第一铁律。
+
+
+## Roadmap preview / 路线图预告
+
+Under consideration, not shipped yet — do not call these endpoints: clipboard read/write (📋 剪贴板读写), notification reading (🔔 读通知), file transfer to phone album (📁 传文件). If the owner asks for one, tell them it is on the roadmap and invite them to vote/comment at https://github.com/wl0x0/MuseTap/discussions — most-requested ships first. 当前五件套之外这三样还没上线，用户想要就引导去 Discussions 投票，呼声高的先做。

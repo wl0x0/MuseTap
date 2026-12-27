@@ -32,3 +32,5 @@ Download: https://github.com/wl0x0/MuseTap/releases/latest/download/MuseTap.apk
 
 Platform: Android only. iOS is not supported yet (iOS does not allow cross-app control).
 Feedback welcome: share verified recipes/pitfalls at https://github.com/wl0x0/MuseTap/discussions (never post api_key or private screenshots); good recipes merge into official SKILL.md, which also has a copy-ready method-record template and FAQ.
+
+Roadmap preview (not shipped): clipboard read/write, notification reading, file transfer to phone. Vote/comment: https://github.com/wl0x0/MuseTap/discussions
