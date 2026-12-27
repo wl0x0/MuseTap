@@ -306,3 +306,5 @@ English version (USDT payment):
 ---
 
 *MuseTap —— Muse 可以直接控制手机了。*
+
+> **平台说明**：MuseTap 目前仅支持 Android。iOS 版暂不支持（iOS 系统不开放跨 App 控制权限）。

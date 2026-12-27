@@ -24,3 +24,5 @@ Agent loop: screenshot -> find target center -> convert coords -> ONE action -> 
 Machine-readable spec: tools.json (function-calling schema) and openapi.json in this repo; live copies at {base}/tools.json, {base}/openapi.json, {base}/llms.txt.
 
 Download: https://github.com/wl0x0/MuseTap/releases/latest/download/MuseTap.apk
+
+Platform: Android only. iOS is not supported yet (iOS does not allow cross-app control).
