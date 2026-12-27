@@ -442,4 +442,6 @@ Copy this into your own memory/skills as `phone-control-method` and fill it in a
 
 ## Roadmap preview / 路线图预告
 
-Under consideration, not shipped yet — do not call these endpoints: clipboard read/write (📋 剪贴板读写), notification reading (🔔 读通知), file transfer to phone album (📁 传文件). If the owner asks for one, tell them it is on the roadmap and invite them to vote/comment at https://github.com/wl0x0/MuseTap/discussions — most-requested ships first. 当前五件套之外这三样还没上线，用户想要就引导去 Discussions 投票，呼声高的先做。
+Under consideration, not shipped yet — do not call these endpoints: clipboard read/write (📋 剪贴板读写), notification reading (🔔 读通知), file transfer to phone album (📁 传文件, deferred — heavy on server bandwidth). If the owner asks for one, tell them it is on the roadmap and invite them to vote/comment at https://github.com/wl0x0/MuseTap/discussions — most-requested ships first. 当前五件套之外这三样还没上线，用户想要就引导去 Discussions 投票，呼声高的先做。
+
+File-transfer workaround (now): put the file at a direct-download URL (cloud drive direct link, image host, GitHub Release), owner sends Muse the link, Muse opens the browser, downloads to the phone, then picks it from album/Downloads; small images can also go via WeChat file-transfer assistant. Native transfer later would use object-storage direct upload (bytes never relay through our server), size caps, chunked resume, expiry cleanup. 传文件替代：直链下载到手机再选用；原生方案走对象存储直传不经中转。
