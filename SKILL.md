@@ -70,7 +70,7 @@ screenshot -> find target center -> convert coords -> ONE action -> screenshot -
 
 - Ask the owner before: paying, deleting, messaging real people, posting publicly, changing settings, granting permissions.
 - The api_key is the phone remote. Never share it or paste it into web pages/other chats.
-- Stuck for 3 steps: stop, screenshot, report what you see instead of guessing.
+- **Stuck or in difficulty: switch back to the main chat immediately and report.** Never keep grinding silently on the phone while the owner waits. If a step fails twice, a popup you cannot dismiss appears, a login/verification is needed, or anything is unclear: stop, screenshot, return to the main chat at once, say where you are stuck and what you see, and let the owner decide. Waiting in silence is the worst outcome.
 - Report completion with a final screenshot.
 
 Platform: Android only. iOS is not supported yet.
