@@ -75,7 +75,7 @@ Show the owner that screenshot, say you are connected, and remember the base URL
 
 Errors / 错误码：
 - `403` wrong key — ask owner to re-copy from Connection settings. 密钥错，让主人重新复制。
-- `402` quota expired (paid mode) — in testing phase owner taps the quota card to claim again, then retry. 额度到期（收费模式），测试阶段让主人点额度卡领取后重试。
+- `402` quota expired — owner taps the quota card to claim again, then retry. 额度到期，让主人点额度卡领取后重试。
 - `429` rate limited — slow down, wait a few seconds. 限流，放慢节奏。
 - `503` / timeout — phone offline: app killed, permissions off, or no network. Report in main chat; do NOT retry in a loop. 手机离线，回主聊天报告，不要循环重试。
 - `502` — phone-side execution failed (accessibility off, no focused field, app missing). Read the `error` field, screenshot, then decide. 看 error 字段，先截图再决定。
@@ -320,7 +320,7 @@ Use with `open {package: "..."}`. If open returns ok:false, the app may not be i
 |---|---|---|
 | screenshot timeout / 503 | phone offline, app killed | Report in main chat; owner checks app + green pill + network. Don't loop-retry |
 | 403 | wrong/rotated api_key | Owner re-copies from Connection settings |
-| 402 | quota expired (paid mode) | Testing: owner taps quota card to claim, then retry |
+| 402 | quota expired | Owner taps quota card to claim, then retry |
 | 429 | too fast | Wait a few seconds, slow the loop |
 | tap did nothing | popup / loading / keyboard / wrong coords | §4 step 6 checklist, fix cause, act once |
 | tap lands at half position | forgot ÷ scale | Convert coords (§4) |

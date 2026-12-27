@@ -14,7 +14,7 @@
  ],
  "description": "Let an AI agent operate the owner's Android phone: screenshot, tap, swipe, type, open apps. The phone connects outbound to the relay; the agent calls HTTPS endpoints with an api_key. No inbound port, no ADB, no PC needed.",
  "errors": {
-  "402": "quota expired (paid mode); testing phase: owner taps quota card to claim, then retry",
+  "402": "quota expired; owner taps quota card to claim, then retry",
   "403": "api_key wrong; owner re-copies key in app Connection settings",
   "429": "rate limited; slow down",
   "timeout": "phone offline; owner checks app running, permissions green, network"

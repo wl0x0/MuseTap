@@ -7,7 +7,7 @@
 1. The owner installs MuseTap, grants Accessibility + overlay + battery whitelist until the pill turns green, taps the quota card to claim free access (testing phase: free for now; pricing/free status is shown in the app).
 2. The owner taps **Copy for Muse on the home screen** and pastes you the whole text. It contains the Base URL and `api_key` (`pca_...`) plus this spec.
 3. Verify: `POST {base}/v1/screenshot` with `{"api_key":"...","scale":0.5,"quality":40}`. If you get `image_b64`, you are connected — show the owner the screenshot.
-4. Errors: 403 wrong key, 402 quota expired (paid mode; testing phase: owner taps quota card to claim), 429 rate limited, timeout = phone offline (app/permissions/network).
+4. Errors: 403 wrong key, 402 quota expired (owner taps quota card to claim), 429 rate limited, timeout = phone offline (app/permissions/network).
 
 ## Tools (POST JSON, api_key in body or X-Api-Key header)
 
