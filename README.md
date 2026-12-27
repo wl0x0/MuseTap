@@ -1,3 +1,5 @@
+<p align="center"><img src="mascot.png" alt="MuseTap mascot" width="320"></p>
+
 # MuseTap
 
 > **让你的 AI 控制你的手机。**
