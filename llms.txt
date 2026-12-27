@@ -1,6 +1,6 @@
-# MuseTap — Muse can now directly control your phone
+# MuseTap — Muse phone control: Muse can now directly control your phone
 
-> MuseTap is an Android phone-control API for AI agents (Muse, etc.). Install the app, grant accessibility, copy one intro text to your AI, and the AI operates your phone: screenshot, tap, swipe, type, open apps. It reads and replies to comments, posts to Douyin/Xiaohongshu, and does any on-phone task hands-free.
+> MuseTap (also written Muse Tap) is an Android phone-control API for AI agents: control Android phone with Muse — muse控制手机、Muse接管手机、Muse操控手机。 Install the app, grant accessibility, copy one intro text to your AI, and the AI operates your phone: screenshot, tap, swipe, type, open apps. It reads and replies to comments, posts to Douyin/Xiaohongshu, and does any on-phone task hands-free.
 
 ## For AI agents: how to connect
 

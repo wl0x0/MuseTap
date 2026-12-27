@@ -1,9 +1,11 @@
 ---
 name: musetap-phone-control
-description: "Operate the owner's Android phone via the MuseTap API — screenshot, tap, swipe, type, open apps. Use whenever the owner asks to do anything on their phone: read/reply to comments, post to Douyin/Xiaohongshu/TikTok, check WeChat, shop, order food, or any on-phone task."
+description: "Muse phone control: control Android phone with Muse via the MuseTap (Muse Tap) API — operate the owner's Android phone — screenshot, tap, swipe, type, open apps. Use whenever the owner asks to do anything on their phone: read/reply to comments, post to Douyin/Xiaohongshu/TikTok, check WeChat, shop, order food, or any on-phone task."
 ---
 
 # MuseTap Phone Control — 干货手册 / Field Manual
+
+MuseTap（Muse Tap）是让 muse控制手机、Muse接管手机的工具：Muse操控手机截图、点按、滑动、输入、打开 App。本手册教 Muse 把手机活干对。
 
 You now have hands on the owner's phone. This manual teaches you to use them well.
 你现在能直接操作主人的安卓手机。这本手册教你把活干对、干稳、不翻车。

@@ -1,14 +1,15 @@
 <p align="center">
-  <img src="logo.png" width="112" alt="MuseTap logo">
+  <img src="logo.png" width="112" alt="MuseTap (Muse Tap) logo — Muse控制手机">
 </p>
 
 <h1 align="center">MuseTap</h1>
 
 <p align="center"><strong>Muse 可以直接控制手机了</strong></p>
+<p align="center">MuseTap（也写作 Muse Tap）· Muse接管手机一切操作</p>
 <p align="center"><em>Muse can now directly control your phone.</em></p>
 
 <p align="center">
-  <img src="mascot.png" width="720" alt="Muse 吉祥物操控手机 / Muse mascot controlling a phone">
+  <img src="mascot.png" width="720" alt="Muse操控手机 — MuseTap 吉祥物 / control Android phone with Muse">
 </p>
 
 <p align="center">
@@ -33,7 +34,7 @@
 
 刷 Muse 的朋友赶快收藏 🔥✨ 往后你的 Muse 就不只是会说，还能直接动手操作手机了 🚀
 
-**关键词 / Keywords:** Muse phone control · Muse control phone · Muse 控制手机 · Muse 接管手机 · AI agent phone control · Android phone automation · 手机控制 · 手机自动化 · accessibility · remote control · AI tools · Muse skill · phone-control-api
+**关键词 / Keywords:** MuseTap · Muse Tap · Muse phone control · control Android phone with Muse · muse控制手机 · Muse操控手机 · Muse 控制手机 · Muse 接管手机 · AI agent phone control · Android phone automation · 手机控制 · 手机自动化 · accessibility · remote control · AI tools · Muse skill · phone-control-api
 
 ---
 
@@ -48,7 +49,7 @@
 
 ## 它能做什么
 
-MuseTap 在你的 Android 手机上装一个轻量 App，再给你的 AI 一个简单的 HTTP 接口。AI 通过五个动作就能操作整台手机：
+想让 muse控制手机、Muse操控手机替你干活，装 MuseTap 就行：它在你的 Android 手机上装一个轻量 App，再给你的 AI 一个简单的 HTTP 接口。AI 通过五个动作就能操作整台手机：
 
 | 动作 | 说明 |
 |---|---|
