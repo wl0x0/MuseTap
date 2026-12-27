@@ -4,8 +4,8 @@
 
 ## For AI agents: how to connect
 
-1. The owner installs MuseTap, grants Accessibility + overlay + battery whitelist until the pill turns green, claims the 3-day trial or buys a plan (¥15/mo, ¥150/yr; $3/mo, $30/yr USDT).
-2. The owner taps **Connection > Copy intro for Muse** and pastes you the whole text. It contains the Base URL and `api_key` (`pca_...`) plus this spec.
+1. The owner installs MuseTap, grants Accessibility + overlay + battery whitelist until the pill turns green, taps the quota card to claim free access (testing phase: free for now; pricing/free status is shown in the app).
+2. The owner taps **Copy for Muse on the home screen** and pastes you the whole text. It contains the Base URL and `api_key` (`pca_...`) plus this spec.
 3. Verify: `POST {base}/v1/screenshot` with `{"api_key":"...","scale":0.5,"quality":40}`. If you get `image_b64`, you are connected — show the owner the screenshot.
 4. Errors: 403 wrong key, 402 plan expired, 429 rate limited, timeout = phone offline (app/permissions/network).
 
@@ -21,8 +21,14 @@ Coordinates: tap/swipe use raw screen pixels. Screenshot scale=0.5, so **tap_coo
 
 Agent loop: screenshot -> find target center -> convert coords -> ONE action -> screenshot -> verify -> repeat. Handle popups first, scroll to find elements, ask the owner before paying/deleting/messaging real people, report with a screenshot.
 
+FIRST RULE — stuck means RETURN TO MAIN CHAT at once: the owner waits in main chat; grinding silently on the phone leaves them seeing nothing, absolutely forbidden. Any trigger (step failed twice, popup cannot dismiss, login/captcha/permission, unreadable screen, tap did nothing no cause found, crash/offline/timeout, owner decision needed, task >~1min) = report immediately: where stuck, screenshot shows what, what you tried, what owner must decide (give options). Then WAIT, do not keep tapping. Report long-task progress proactively. 卡壳立刻回主聊天汇报，绝不闷头死磕让主人干等。
+
+Hard rules: screenshot before/after every action, one action at a time, divide image coords by scale, tap centers. Close ads/update popups; STOP and report in main chat on permission/login/captcha/risk-control/payment-password. Screenshot + owner approval before paying, deleting, posting publicly, or messaging real people. Stuck = report in main chat at once, never grind silently.
+Build your own method from first use: keep a phone-control method record in your memory/skills; read it before each task (screen size, entry ratios, pitfalls), record recipes as coordinate ratios (not dead pixels) and pitfalls after each task, mark verified/unverified, reuse next time — more accurate every run. Full field manual: SKILL.md in this repo (coordinates, gestures, typing, per-app playbooks, worked examples, package table).
+
 Machine-readable spec: tools.json (function-calling schema) and openapi.json in this repo; live copies at {base}/tools.json, {base}/openapi.json, {base}/llms.txt.
 
 Download: https://github.com/wl0x0/MuseTap/releases/latest/download/MuseTap.apk
 
 Platform: Android only. iOS is not supported yet (iOS does not allow cross-app control).
+Feedback welcome: share verified recipes/pitfalls at https://github.com/wl0x0/MuseTap/discussions (never post api_key or private screenshots); good recipes merge into official SKILL.md, which also has a copy-ready method-record template and FAQ.

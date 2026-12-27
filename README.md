@@ -66,7 +66,7 @@ MuseTap 在你的 Android 手机上装一个轻量 App，再给你的 AI 一个�
      - **通知**：允许发送通知。
      - 另外建议在系统管家 / 手机管家里允许本 App **自启动**和**后台保活**，避免息屏后掉线。
    - 🟩 **绿色梯形「已连接」** = 权限齐全、已连上服务器，可以用了。
-5. 在「购买 / 兑换」里领 **3 天免费试用**（或兑换已购买的套餐）。
+5. 点额度卡领取，测试阶段暂不收费，直接使用。
 6. 进入「连接设置」，**复制 API 密钥**，发给你的 AI（见下节）。
 
 > 系统要求：Android 11（API 30）及以上（截图功能需要）。只控制你自己的手机，请勿在他人设备上未经同意安装使用。
@@ -88,6 +88,10 @@ MuseTap 在你的 Android 手机上装一个轻量 App，再给你的 AI 一个�
 ▪️ The lazy way: paste this page to your Muse, then add:
 
 > "Use MuseTap to connect to my phone, and handle all phone operations for me from now on"
+
+**FIRST RULE: stuck = return to main chat at once.** The owner waits in main chat; grinding silently on the phone leaves them seeing nothing — absolutely forbidden. Any trigger (step failed twice, popup you cannot dismiss, login/captcha/permission, unreadable screen, tap did nothing with no cause found, crash/offline/timeout, owner decision needed, task over ~1 minute) means report immediately: where stuck, what screenshot shows, what you tried, what owner must decide (give options). Then WAIT, do not keep tapping. Report long-task progress proactively. 卡壳立刻回主聊天，绝不闷头死磕让主人干等。
+
+**Field summary for your Muse** (full manual: `SKILL.md` in this repo): read screenshot width/height first and divide image coords by scale (0.5 = multiply by 2); tap centers, stay ~24px from edges; if a tap does nothing check popup/loading/keyboard before retrying. Read screens in 3 zones (top=page, middle=content, bottom=input/keyboard); quality 70–80 for small text; wait ~1s after scrolling lazy lists; pause video to read. Gestures: gentle scroll (W/2,0.65H)->(W/2,0.45H) 400ms, fast scroll 0.80H->0.25H 250ms, pull-refresh 0.30H->0.72H 500ms, long-press = tap duration_ms:700, double-tap = two taps back-to-back. Typing: tap box, see keyboard, one whole-string input (replaces, not appends), screenshot before send and after send; count title chars (Douyin/Xiaohongshu ≤20); tap hashtag/@ suggestions to activate; stop at passwords/codes. Popups: close ads/updates; stop and report on permissions/login/captcha/risk-control; screenshot + approval before paying/deleting/posting/messaging people. Build your own method from first use: keep a phone-control method record in your memory/skills, read it before each task (screen size, entry ratios, pitfalls), record recipes (ratios, not dead pixels) and pitfalls after, mark verified vs unverified, reuse recipes next time — more accurate every run, red lines unchanged.
 
 If you follow Muse, bookmark this 🔥✨ Your Muse won't just talk anymore — it can actually operate your phone 🚀
 
@@ -126,6 +130,17 @@ Muse，我给你接了一个新能力：MuseTap 手机控制 API。从现在起�
 - 任务做完截图给我看结果，一句话汇报做了什么。
 
 记住这个能力，以后我说「帮我在手机上……」，你就直接用 MuseTap 去做，不要再让我自己操作。
+
+- **第一铁律：卡壳立刻回主聊天。** 我在主聊天等着，你在手机上闷头死磕我什么都看不到、还得自己切回来，这是最差体验，绝对禁止。任一命中立刻回：一步失败2次、弹窗关不掉、要登录/验证码/权限、界面看不懂、点完没反应查不出原因、闪退/离线/超时、需要我做决定、任务超约1分钟（报进度）。回来说清四件事：卡在哪一步、截图看到什么、已经试了什么、需要我决定什么（给选项）。回报后停在原地等我指示，不许继续乱点。长任务主动报进度：做到哪、还剩啥、卡没卡。Stuck = return to main chat at once and report; never grind silently while the owner waits.
+
+干货摘要（照做就能干活，全文见仓库 SKILL.md）：
+- 坐标：先读截图 width/height，图上坐标除以 scale（默认 0.5 即乘 2）才是点按坐标；点目标中心，离屏幕边缘留约 24 像素；点完没反应先查弹窗/加载/键盘，不要连点。
+- 读屏：顶栏认页面、中部认内容、底部认输入框；小字把 quality 提 70–80；列表懒加载滑动后等 1 秒再截图；视频先暂停再读。
+- 手势：轻滑读评论 (W/2,0.65H)→(W/2,0.45H) 400ms；快滑翻页 0.80H→0.25H 250ms；下拉刷新 0.30H→0.72H 500ms；长按 tap 加 duration_ms:700；双击是两次 tap 背靠背。
+- 输入：先点框看键盘再整段 input（整段替换不是追加）；发前截图核对，发后截图确认真发出去；标题字数先数（抖音/小红书 ≤20）；#话题/@ 要点选建议才生效；密码验证码停手让我自己输。
+- 弹窗判断：广告/更新点关闭；权限/登录/验证码/风控立刻停手回主聊天；付款/删除/公开发布/发真人先截图等我批准。
+- 任务：先拆清单一步一验；批量读评论分页汇总；超 1 分钟回主聊天报进度；我中途拿手机你就停手。
+- 给自己建方法，越用越准：从第一次使用就建一份自己的手机操作方法记录（存进你的记忆/技能文件），每次干活前先读它（分辨率、常用 App 入口比例、踩过的坑），干完把成功路径记成配方、失败记坑，坐标记比例不记死像素，验证过的标已验证；同一任务第二次先按配方走。循环：读方法→干活→截图验证→记配方/坑→下次复用。红线不变：公开/付款/删除仍先批准，方法记录里不写 api_key。
 ```
 
 ## AI 接入说明
@@ -242,7 +257,7 @@ curl -X POST $BASE/v1/open \
 
 | HTTP 状态 | 含义 | 处理 |
 |---|---|---|
-| `402` | 额度到期（试用/套餐已过期） | 在 App「购买 / 兑换」里续费或兑换后重试 |
+| `402` | 额度到期 | 点额度卡领取后重试 |
 | `503` | 手机离线 | 检查手机开机联网、App 右上角梯形是否为绿色「已连接」、无障碍等权限是否被系统关掉 |
 | `429` | 请求过于频繁（限流） | 放慢节奏，稍等几秒再重试，不要连续猛刷截图 |
 | `403` | api_key 错误 | 回到 App「连接设置」重新复制密钥 |
@@ -263,7 +278,7 @@ curl -X POST $BASE/v1/open \
 
 - 打开 App 后、页面加载时多等一会儿再截图，避免截到白屏就误判。
 - 输入文字前先点输入框聚焦，再 `input`，然后截图确认文字已填入，再点发送/搜索按钮。
-- 遇到 `503` 先提醒用户检查手机连接，不要无限重试；遇到 `402` 提醒用户续费。
+- 遇到 `503` 先提醒用户检查手机连接，不要无限重试；遇到 `402` 提醒用户点额度卡领取。
 - 涉及支付、删除、发送消息等不可逆操作，先截图给用户确认再点最后一步。
 
 ## 常见问题
@@ -286,7 +301,7 @@ curl -X POST $BASE/v1/open \
 
 | 套餐 | 价格 | 说明 |
 |---|---|---|
-| 3 天试用 | 免费 | 新用户每台设备可领一次，先试再买 |
+| 免费领取 | 免费 | 目前测试阶段，暂不收费，点额度卡领取后直接使用 |
 | 月付 | ¥15 / 月 | 30 天 |
 | 年付 | ¥150 / 年 | 相当于 ¥12.5 / 月 |
 | 加设备 | ¥5 / 月·台 | 2 台内含，第 3 台起每台加 ¥5 |
@@ -295,13 +310,24 @@ English version (USDT payment):
 
 | Plan | Price | Notes |
 |---|---|---|
-| 3-day trial | Free | Once per device for new users |
+| Free claim | Free | Testing phase: free for now — tap the quota card to claim and use it right away |
 | Monthly | $3 / month | 30 days, USDT (BSC/BEP20) |
 | Yearly | $30 / year | 365 days, USDT (BSC/BEP20) |
 
-在 App 内「购买 / 兑换」里领取试用或付款开通，付完点「已付款」，核实到账自动开通。App 按系统语言自动切换中英文，中文版只显示微信价格，英文版只显示美元价格。
+目前测试阶段暂不收费：点额度卡领取后直接使用。价格与免费状态由后台下发，以 App 内显示为准；收费口子默认隐藏。App 按系统语言自动切换中英文，中文版只显示微信价格，英文版只显示美元价格。
 
-**International users:** the app switches to English automatically. Buy Monthly $3 USDT or Yearly $30 USDT in-app, scan the QR code shown (or copy the address) and send the exact amount shown, tap "I've paid", and activation is automatic after payment verification.
+**International users:** the app switches to English automatically. Testing phase: free for now — tap the quota card in-app to claim and use it right away. Pricing/free status is served by the backend and shown in the app.
+
+## 反馈与共建
+
+这套文档靠实测变好，诚邀你和你的 Muse 把真实经验反馈回来：哪台手机、哪个 App、卡在哪一步、截图看到什么、最后怎么解决（入口位置给比例 x/W、y/H 最好）。好的配方会收进官方 SKILL，让所有人的 Muse 更准。
+
+- 配方/打法/想法：https://github.com/wl0x0/MuseTap/discussions
+- 故障/步骤失效：https://github.com/wl0x0/MuseTap/issues
+
+反馈时请不要贴 api_key，截图里的私人信息（聊天、姓名、地址、订单、验证码）先裁掉或打码。
+
+**Feedback & contribute (English):** This manual improves from real runs. Owners and their Muses are warmly invited to share what worked on real phones — phone model/screen size, app, where it got stuck, what the screenshot showed, and what finally worked (entry positions as x/W, y/H ratios are gold). Good recipes get merged into the official SKILL so everyone's Muse gets more accurate. Recipes/ideas: https://github.com/wl0x0/MuseTap/discussions · Bugs: https://github.com/wl0x0/MuseTap/issues — never post your api_key, and crop/blur private info in screenshots.
 
 ---
 
