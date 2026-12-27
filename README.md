@@ -1,17 +1,39 @@
-<p align="center"><img src="mascot.png" alt="MuseTap mascot" width="320"></p>
+<p align="center">
+  <img src="logo.png" width="112" alt="MuseTap logo">
+</p>
 
-# MuseTap
+<h1 align="center">MuseTap</h1>
 
-> **让你的 AI 控制你的手机。**
->
-> 把 API 密钥发给你的 AI，它就能截图看屏幕、点按、滑动、输入文字、打开 App——像长了一双手，替你在手机上干活。
-
-<!-- Logo：珊瑚红底，白色连线字母「M」，右上角一道信号弧（表示 AI 与手机已连接）。正式发布时在此处替换为 logo 图片。 -->
+<p align="center"><strong>Muse 可以直接控制手机了</strong></p>
+<p align="center"><em>Muse can now directly control your phone.</em></p>
 
 <p align="center">
-  <strong>🔴 MuseTap</strong><br>
-  <em>珊瑚红底 · 白色连线 M · 信号弧</em>
+  <img src="mascot.png" width="720" alt="Muse 吉祥物操控手机 / Muse mascot controlling a phone">
 </p>
+
+<p align="center">
+  <a href="https://github.com/wl0x0/MuseTap/releases/latest/download/MuseTap.apk"><strong>⬇️ 下载 MuseTap.apk / Download</strong></a>
+  ·
+  <a href="#ai-接入说明">AI 接入说明</a>
+  ·
+  <a href="#english">English</a>
+</p>
+
+> 🔴 **以往：** Muse 再聪明，一到手机 App 里就没手了，查东西、填表、翻页，最后还得你自己一步步点，等于你成了它的手。
+>
+> 🟢 **现在：** Muse 直接接入手机，你只说一句，它自己打开 App、点按、滑动、输入，代劳一切操作 😱
+
+✅ 装上 MuseTap，开好无障碍和后台保活
+✅ 在连接设置里复制一把 API 密钥，发给 Muse
+✅ Muse 自己动手操作手机，一步步替你干完
+
+▪️ **省事打法：** 把本页整段丢给你的 Muse，再附上这句话：
+
+> 「用 MuseTap 接入我的手机，以后手机上的操作你直接代劳」
+
+刷 Muse 的朋友赶快收藏 🔥✨ 往后你的 Muse 就不只是会说，还能直接动手操作手机了 🚀
+
+**关键词 / Keywords:** Muse · AI agent · AI智能体 · 手机控制 · phone control · Android automation · 手机自动化 · accessibility · remote control · AI tools
 
 ---
 
@@ -27,36 +49,13 @@ MuseTap 在你的 Android 手机上装一个轻量 App，再给你的 AI 一个�
 | `input` | 向当前输入框填入文字 |
 | `open` | 按包名打开任意 App |
 
-典型用法：让 AI 帮你打开 App 查东西、填表单、翻页面、点按钮、回消息——你只管下指令，它截图判断、动手操作、再截图确认结果。
+典型用法：让 AI 帮你打开 App 查东西、填表单、翻页面、点按钮、回消息——你只管下指令，它自己动手，代劳一切操作，全程不用碰手机。
 
 手机主动连到中转服务器，AI 只需发普通 HTTPS 请求，不需要手机有公网 IP，也不需要你搭任何服务。
 
-## 价格
-
-中文版（微信支付）：
-
-| 套餐 | 价格 | 说明 |
-|---|---|---|
-| 3 天试用 | 免费 | 新用户每台设备可领一次，先试再买 |
-| 月付 | ¥15 / 月 | 30 天 |
-| 年付 | ¥150 / 年 | 相当于 ¥12.5 / 月 |
-| 加设备 | ¥5 / 月·台 | 2 台内含，第 3 台起每台加 ¥5 |
-
-English version (USDT payment):
-
-| Plan | Price | Notes |
-|---|---|---|
-| 3-day trial | Free | Once per device for new users |
-| Monthly | $3 / month | 30 days, USDT (BSC/BEP20) |
-| Yearly | $30 / year | 365 days, USDT (BSC/BEP20) |
-
-在 App 内「购买 / 兑换」里领取试用或付款开通，付完点「已付款」，核实到账自动开通。App 按系统语言自动切换中英文，中文版只显示微信价格，英文版只显示美元价格。
-
-**International users:** the app switches to English automatically. Buy Monthly $3 USDT or Yearly $30 USDT in-app, scan the QR code shown (or copy the address) and send the exact amount shown, tap "I've paid", and activation is automatic after payment verification.
-
 ## 下载与安装
 
-1. 从本仓库的 Releases 页面下载最新版 APK（`phone-control-api-v*.apk`）。
+1. 从 [Releases](https://github.com/wl0x0/MuseTap/releases/latest/download/MuseTap.apk) 下载 `MuseTap.apk`（正式版本号见 Release 标题）。
 2. 在手机上打开 APK 安装。系统若提示「未知来源」，按提示允许本次安装即可。
 3. 打开 App「MuseTap」。
 4. **开启权限**（关键一步）：看 App 右上角的**状态梯形**——
@@ -71,6 +70,63 @@ English version (USDT payment):
 6. 进入「连接设置」，**复制 API 密钥**，发给你的 AI（见下节）。
 
 > 系统要求：Android 11（API 30）及以上（截图功能需要）。只控制你自己的手机，请勿在他人设备上未经同意安装使用。
+
+
+## English
+
+**Muse can now directly control your phone.**
+
+🔴 Before: Muse could think, plan and code — but the moment a task lived inside a phone app, it had no hands, and you were back to tapping everything yourself.
+🟢 Now: Muse connects straight to your phone. You just say what needs doing, and it operates the phone itself 😱
+
+✅ Install MuseTap, enable accessibility and background keep-alive
+✅ Copy one API key from Connection Settings and send it to Muse
+✅ Muse opens apps, taps, swipes and types on its own, step by step, until it's done
+
+⬇️ Download: https://github.com/wl0x0/MuseTap/releases/latest/download/MuseTap.apk (`MuseTap.apk`)
+
+▪️ The lazy way: paste this page to your Muse, then add:
+
+> "Use MuseTap to connect to my phone, and handle all phone operations for me from now on"
+
+If you follow Muse, bookmark this 🔥✨ Your Muse won't just talk anymore — it can actually operate your phone 🚀
+
+#Muse #AIAgent #AIAgents #GitHub #OpenSource #AItools #Android #Automation
+
+---
+
+## 给 Muse 的介绍（整段复制发给你的 Muse）
+
+```text
+Muse，我给你接了一个新能力：MuseTap 手机控制 API。从现在起你能直接操作我的安卓手机，代劳一切操作——翻评论、回复评论、发抖音/小红书、打开任何 App、点按、滑动、输入文字，都不用我动手。
+
+连接信息：
+- Base URL：【填 API 地址】
+- API 密钥 api_key：【填密钥，形如 pca_xxxx】
+- 所有接口 POST + JSON，路径 {Base URL}/v1/{动作}，每个请求带 api_key。
+
+先验证连接：调一次 screenshot，能拿到我手机当前屏幕截图，就说明接通了。把截图发我看，确认你看到的是我的手机，然后等我下指令。
+如果截图失败：403 是密钥错，让我回 App 重新复制；超时或手机离线，让我检查 App 是否打开、权限是否都开了、网络是否正常。
+
+五件套接口：
+1. screenshot 截图：{"api_key":"...","scale":0.5,"quality":40}，返回 image_b64，解码看屏幕。
+2. tap 点按：{"api_key":"...","x":540,"y":1200}
+3. swipe 滑动：{"api_key":"...","x1":540,"y1":1800,"x2":540,"y2":600,"duration_ms":300}
+4. input 输入：{"api_key":"...","text":"要输入的文字"}
+5. open 打开 App：{"api_key":"...","package":"com.tencent.mm"}（抖音 com.ss.android.ugc.aweme，微信 com.tencent.mm，小红书 com.xingin.xhs）
+
+坐标换算（重要）：tap/swipe 用手机原始像素坐标；screenshot 默认 scale=0.5，图上量到的坐标除以 0.5 才是真实坐标。
+
+干活规矩：
+- 每一步先截图，看清屏幕再判断，点目标元素中心，一次只做一步。
+- 点完再截图验证，没到预期就调整，不要连发一串坐标盲点。
+- 弹窗先处理；找不到元素就滑动翻页再找。
+- 输入文字先点输入框聚焦，再整段 input，不要逐个点键盘。
+- 涉及付款、删除、发送消息给真人，先问我确认再点。
+- 任务做完截图给我看结果，一句话汇报做了什么。
+
+记住这个能力，以后我说「帮我在手机上……」，你就直接用 MuseTap 去做，不要再让我自己操作。
+```
 
 ## AI 接入说明
 
@@ -224,6 +280,29 @@ curl -X POST $BASE/v1/open \
 **怎么停止 AI 控制我的手机？**
 关掉 App 的无障碍权限，或直接卸载 App，AI 立即无法再截图和操作。也不要把 api_key 发给不信任的人。
 
+## 价格
+
+中文版（微信支付）：
+
+| 套餐 | 价格 | 说明 |
+|---|---|---|
+| 3 天试用 | 免费 | 新用户每台设备可领一次，先试再买 |
+| 月付 | ¥15 / 月 | 30 天 |
+| 年付 | ¥150 / 年 | 相当于 ¥12.5 / 月 |
+| 加设备 | ¥5 / 月·台 | 2 台内含，第 3 台起每台加 ¥5 |
+
+English version (USDT payment):
+
+| Plan | Price | Notes |
+|---|---|---|
+| 3-day trial | Free | Once per device for new users |
+| Monthly | $3 / month | 30 days, USDT (BSC/BEP20) |
+| Yearly | $30 / year | 365 days, USDT (BSC/BEP20) |
+
+在 App 内「购买 / 兑换」里领取试用或付款开通，付完点「已付款」，核实到账自动开通。App 按系统语言自动切换中英文，中文版只显示微信价格，英文版只显示美元价格。
+
+**International users:** the app switches to English automatically. Buy Monthly $3 USDT or Yearly $30 USDT in-app, scan the QR code shown (or copy the address) and send the exact amount shown, tap "I've paid", and activation is automatic after payment verification.
+
 ---
 
-*MuseTap —— 让你的 AI 控制你的手机。*
+*MuseTap —— Muse 可以直接控制手机了。*
